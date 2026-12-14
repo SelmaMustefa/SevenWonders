@@ -1,0 +1,8 @@
+{
+  "name": "Seven Wonders",
+  "description": "An interactive editorial monograph exploring the New Seven Wonders of the World and the Great Pyramid of Giza through photography, cartography, history, and cinematography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

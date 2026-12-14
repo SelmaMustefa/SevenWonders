@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3D98B;
+  --color-gold-deep: #9A7B2C;
+  --color-obsidian: #070709;
+  --color-charcoal: #111115;
+  --color-alabaster: #F6F3EC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Outlined editorial background numeral */
+.editorial-stroke-num {
+  -webkit-text-stroke: 1.5px rgba(243, 217, 139, 0.34);
+  color: rgba(243, 217, 139, 0.045);
+}
+
+html:not(.dark) .editorial-stroke-num {
+  -webkit-text-stroke: 1.5px rgba(154, 123, 44, 0.28);
+  color: rgba(154, 123, 44, 0.035);
+}
+
+/* Subtle cinema film-grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Glassmorphism architectural surface with top inner specular edge */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px -24px rgba(0, 0, 0, 0.65);
+}
+
+html:not(.dark) .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(246, 243, 236, 0.65) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 20px 50px -24px rgba(20, 18, 14, 0.16);
+}
+
+/* Shimmer sweep on gold primary buttons */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover::after {
+  animation: goldShimmer 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slow Ken Burns motion */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.4%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pulsing gold map markers */
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.wonder-map-pin-ring {
+  animation: pinPulse 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Animated geodesic flight-path arc flow */
+@keyframes flightArcFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.wonder-flight-arc {
+  animation: flightArcFlow 2.8s linear infinite;
+}
+
+/* Dark Matter aesthetic filter on keyless OpenStreetMap tiles */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #0a0b0e;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(82%) contrast(98%) saturate(42%);
+}
+
+html:not(.dark) .leaflet-container {
+  background: #ebe6dc;
+}
+
+html:not(.dark) .leaflet-tile-pane {
+  filter: saturate(70%) contrast(96%) brightness(99%);
+}
+
+/* Glass Leaflet popup */
+.leaflet-popup-content-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 20px !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: auto !important;
+}
+
+.leaflet-popup-tip-container {
+  display: none;
+}
+
+.leaflet-popup-close-button {
+  color: #f5f2eb !important;
+  background: rgba(7, 7, 9, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  top: 12px !important;
+  right: 12px !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  z-index: 20 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  background: rgba(212, 175, 55, 0.92) !important;
+  color: #070709 !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dark .leaflet-control-zoom a {
+  background: rgba(17, 17, 21, 0.85) !important;
+  color: #f5f2eb !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #d4af37 !important;
+}
+
+/* 3D Flip card utilities */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .wonder-map-pin-ring,
+  .wonder-flight-arc {
+    animation: none !important;
+  }
+  .btn-gold-shimmer:hover::after {
+    animation: none !important;
+  }
+}
